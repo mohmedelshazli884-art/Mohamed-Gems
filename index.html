@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الأسئلة - الألعاب</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- الشاشة الرئيسية -->
+        <div id="homeScreen" class="screen active">
+            <div class="welcome-box">
+                <h1>🎮 لعبة الأسئلة</h1>
+                <p>اختبر معلوماتك في مواضيع مختلفة</p>
+                <button class="btn btn-primary" onclick="showCategoryScreen()">ابدأ اللعبة</button>
+                <button class="btn btn-secondary" onclick="showInstructions()">التعليمات</button>
+            </div>
+        </div>
+
+        <!-- شاشة اختيار الفئة -->
+        <div id="categoryScreen" class="screen">
+            <div class="category-box">
+                <h2>اختر الفئة</h2>
+                <div class="categories-grid">
+                    <button class="category-btn" onclick="startGameWithCategory('games')">
+                        <span class="icon">🎮</span>
+                        <span class="label">الألعاب</span>
+                    </button>
+                    <button class="category-btn" onclick="startGameWithCategory('exercises')">
+                        <span class="icon">💪</span>
+                        <span class="label">التمارين</span>
+                    </button>
+                    <button class="category-btn" onclick="startGameWithCategory('sports')">
+                        <span class="icon">⚽</span>
+                        <span class="label">الرياضات</span>
+                    </button>
+                    <button class="category-btn" onclick="startGameWithCategory('programming')">
+                        <span class="icon">💻</span>
+                        <span class="label">البرمجة</span>
+                    </button>
+                </div>
+                <button class="btn btn-secondary" onclick="goHome()">الرجوع</button>
+            </div>
+        </div>
+
+        <!-- شاشة التعليمات -->
+        <div id="instructionsScreen" class="screen">
+            <div class="instructions-box">
+                <h2>📋 التعليمات</h2>
+                <ul>
+                    <li>اختر الإجابة الصحيحة من الخيارات المتاحة</li>
+                    <li>لديك 10 أسئلة في كل جولة</li>
+                    <li>كل إجابة صحيحة = 10 نقاط</li>
+                    <li>حاول الحصول على أعلى درجة!</li>
+                </ul>
+                <button class="btn btn-primary" onclick="goHome()">العودة</button>
+            </div>
+        </div>
+
+        <!-- شاشة اللعبة -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <div class="score">
+                    <span>النقاط: </span>
+                    <span id="score">0</span>
+                </div>
+                <div class="progress">
+                    <span>السؤال <span id="questionNum">1</span> من 10</span>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <h2 id="question" class="question-text"></h2>
+                
+                <div class="options" id="optionsContainer"></div>
+
+                <div class="game-buttons">
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" style="display: none;">السؤال التالي</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة النتائج -->
+        <div id="resultScreen" class="screen">
+            <div class="result-box">
+                <h2>انتهت اللعبة!</h2>
+                <div class="final-score">
+                    <p>نقاطك النهائية:</p>
+                    <h1 id="finalScore">0</h1>
+                </div>
+                <div class="result-message" id="resultMessage"></div>
+                <div class="result-stats">
+                    <p>✅ إجابات صحيحة: <span id="correctCount">0</span></p>
+                    <p>❌ إجابات خاطئة: <span id="wrongCount">0</span></p>
+                </div>
+                <button class="btn btn-primary" onclick="restartGame()">لعب مجدداً</button>
+                <button class="btn btn-secondary" onclick="goHome()">الصفحة الرئيسية</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
